@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Universe | Механики и гайды</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Minecraft&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1e2a;
+            font-family: 'Montserrat', sans-serif;
+            color: #e3e9f2;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* миникрафтовский шрифт для заголовков */
+        .minecraft-font {
+            font-family: 'Minecraft', monospace;
+            letter-spacing: 1px;
+            text-shadow: 3px 3px 0 #1f3a3f;
+        }
+
+        /* контейнер */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* хедер с анимацией травы */
+        .header {
+            background: linear-gradient(145deg, #2d5a3a 0%, #1b4a2b 100%);
+            padding: 25px 0;
+            border-bottom: 8px solid #5a3e2b;
+            box-shadow: 0 10px 0 #0f2a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: repeating-linear-gradient(90deg, #5a7a3a 0px, #5a7a3a 30px, #3e6a2a 30px, #3e6a2a 60px);
+            animation: moveGrass 10s linear infinite;
+        }
+
+        @keyframes moveGrass {
+            0% { background-position: 0 0; }
+            100% { background-position: 120px 0; }
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-size: 2.7rem;
+            color: #ffd966;
+            text-shadow: 5px 5px 0 #7a4a2a, 8px 8px 0 #2a2a2a;
+            transition: transform 0.2s;
+        }
+
+        .logo i {
+            color: #b8f2e6;
+            margin-right: 10px;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #f0f0d0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 10px 15px;
+            background: #4a6b3f;
+            border-radius: 10px 0 10px 0;
+            border: 3px solid #2e4a2a;
+            transition: all 0.2s;
+            box-shadow: 5px 5px 0 #1a2a1a;
+        }
+
+        .nav-links a:hover {
+            background: #6b8f5c;
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0 #1a2a1a;
+        }
+
+        /* блок героя с динамическим фоном */
+        .hero {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><rect width="100" height="100" fill="%23343a40"/><rect width="20" height="20" fill="%23555b60" x="0" y="0"/><rect width="20" height="20" fill="%23555b60" x="40" y="40"/><rect width="20" height="20" fill="%23555b60" x="80" y="80"/><rect width="20" height="20" fill="%23555b60" x="20" y="60"/><rect width="20" height="20" fill="%23666d73" x="60" y="20"/></svg>');
+            background-color: #3a3f48;
+            background-blend-mode: overlay;
+            padding: 60px 0;
+            border-bottom: 8px solid #654321;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 40px 10px 40px 10px;
+            backdrop-filter: blur(3px);
+        }
+
+        /* сетка с карточками механик */
+        .mechanics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            padding: 60px 0;
+        }
+
+        .card {
+            background: #2c313d;
+            border-radius: 30px 10px 30px 10px;
+            padding: 25px;
+            border: 4px solid #5e6b4b;
+            box-shadow: 15px 15px 0 #1b1f2b;
+            transition: 0.2s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 20px 20px 0 #0f1219;
+            border-color: #f3b33d;
+        }
+
+        .card::after {
+            content: "⛏️";
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 7rem;
+            opacity: 0.1;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            background: #1f2937;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px 5px 20px 5px;
+            margin-bottom: 20px;
+            border: 3px solid #cc9c5b;
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-family: 'Minecraft', monospace;
+            color: #f7d44a;
+        }
+
+        .card p {
+            margin-bottom: 25px;
+            color: #bdc5d4;
+        }
+
+        .mechanic-tag {
+            background: #4e3f2e;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            display: inline-block;
+            border: 2px solid #ad7a4c;
+            font-weight: 600;
+        }
+
+        /* интерактивный блок — калькулятор опыта */
+        .xpcalc {
+            background: linear-gradient(145deg, #263123, #1c2b1c);
+            padding: 40px;
+            border-radius: 60px 20px 60px 20px;
+            border: 5px solid #7f6b4b;
+            margin: 40px 0;
+            box-shadow: inset 0 0 20px #0f1f0a, 0 20px 0 #0f2f0a;
+        }
+
+        .xp-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .xp-controls {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .xp-controls input {
+            padding: 15px;
+            font-size: 1.5rem;
+            width: 150px;
+            background: #1f2a1f;
+            border: 4px solid #ad7e55;
+            color: #ffea9f;
+            font-weight: bold;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .xp-btn {
+            background: #bD6b3d;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            padding: 15px 35px;
+            font-family: 'Minecraft', monospace;
+            border-radius: 30px 8px 30px 8px;
+            box-shadow: 8px 8px 0 #4f2f1a;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 2px solid #ffb347;
+        }
+
+        .xp-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0 #4f2f1a;
+        }
+
+        .xp-result {
+            font-size: 2rem;
+            background: #0a1f0a;
+            padding: 20px 40px;
+            border-radius: 40px;
+            border: 4px solid gold;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        /* симулятор зачарования */
+        .enchant-sim {
+            background: #232b38;
+            padding: 40px;
+            border-radius: 30px;
+            border: 6px solid #5f4a39;
+            margin: 60px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 20px 0 #121724;
+        }
+
+        .enchant-table {
+            flex: 1;
+            min-width: 280px;
+            background: #16212e;
+            padding: 30px;
+            border-radius: 40px 8px 40px 8px;
+            border: 5px solid #785f47;
+            text-align: center;
+        }
+
+        .enchant-table img {
+            font-size: 5rem;
+            filter: drop-shadow(0 10px 0 #2f4d2f);
+        }
+
+        .enchant-items {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .slot-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: #1b2635;
+            padding: 20px;
+            border-radius: 50px 10px 50px 10px;
+            border: 3px solid #5b6e5b;
+        }
+
+        .slot {
+            background: #0e1824;
+            border: 5px solid #7a6a4e;
+            padding: 20px;
+            font-size: 2rem;
+            border-radius: 20px;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 0 2px #382e22;
+        }
+
+        .enchant-btn {
+            background: #5f4a8b;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-family: 'Minecraft', monospace;
+            border-radius: 30px;
+            color: white;
+            box-shadow: 7px 7px 0 #2f2850;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .enchant-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 3px 3px 0 #2f2850;
+        }
+
+        #enchantResult {
+            font-size: 1.5rem;
+            background: #213210;
+            padding: 15px;
+            border-radius: 30px;
+            margin-top: 20px;
+            border: 3px solid gold;
+        }
+
+        /* секция гайдов с аккордеоном */
+        .guides {
+            background: #292f3a;
+            padding: 50px;
+            border-radius: 100px 20px 100px 20px;
+            margin: 60px 0;
+            border: 5px solid #ae7f55;
+            box-shadow: 15px 15px 0 #191e26;
+        }
+
+        .guide-item {
+            margin-bottom: 20px;
+            border-bottom: 3px dashed #6c7e5e;
+        }
+
+        .guide-question {
+            background: #3b463b;
+            padding: 20px 30px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border-radius: 40px 10px 10px 10px;
+            border: 3px solid #c99d63;
+            transition: 0.2s;
+        }
+
+        .guide-question:hover {
+            background: #4e624a;
+        }
+
+        .guide-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: #1b231f;
+            padding: 0 30px;
+            border-radius: 0 0 40px 40px;
+            border-left: 6px solid #f0c45a;
+            border-right: 6px solid #6b4f32;
+        }
+
+        .guide-item.active .guide-answer {
+            max-height: 300px;
+            padding: 30px;
+        }
+
+        /* динамическая доска достижений */
+        .advancements {
+            background: #1a2a33;
+            padding: 30px;
+            border-radius: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 50px 0;
+            border: 6px solid #34875a;
+            justify-content: center;
+        }
+
+        .adv-badge {
+            background: #263f2e;
+            border: 4px solid #e5b13b;
+            padding: 20px;
+            border-radius: 30px 5px 30px 5px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            box-shadow: 6px 6px 0 #1a451a;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .adv-badge i {
+            color: gold;
+            font-size: 2rem;
+        }
+
+        .adv-badge:hover {
+            transform: scale(1.05);
+            background: #2f683f;
+            cursor: pointer;
+        }
+
+        /* футер */
+        .footer {
+            background: #0d1f1a;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 12px solid #61462e;
+            margin-top: 80px;
+            font-size: 1.2rem;
+        }
+
+        /* responsive */
+        @media (max-width: 800px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <div class="logo">
+            <i class="fas fa-cube"></i> Minecraft<span style="color:#b8e2b8;">Universe</span>
+        </div>
+        <div class="nav-links">
+            <a href="#"><i class="fas fa-home"></i> Биомы</a>
+            <a href="#"><i class="fas fa-dragon"></i> Мобы</a>
+            <a href="#"><i class="fas fa-magic"></i> Механики</a>
+            <a href="#"><i class="fas fa-map"></i> Карты</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1 class="minecraft-font">⚡ 50+ безумных механик ⚡</h1>
+        <p>Порталы в другие миры, гравитация, редстоун-ловушки, полёты на элитрах, зельеварение, фермы мобов, незерит, торговля с жителями — и всё это в одном месте! Кликай на карточки — получишь секретный совет!</p>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- КАРТОЧКИ С МЕХАНИКАМИ (интерактивные) -->
+    <div class="mechanics-grid" id="mechanicsGrid">
+        <!-- карточки генерируются из js, но часть оставим статичной для красоты -->
+    </div>
+
+    <!-- КАЛЬКУЛЯТОР ОПЫТА -->
+    <div class="xpcalc">
+        <div class="xp-title">
+            <i class="fas fa-flask" style="font-size: 4rem; color:#adff2f;"></i> 
+            <span class="minecraft-font">Калькулятор уровня опыта</span>
+        </div>
+        <div class="xp-controls">
+            <label>Уровней: <input type="number" id="levelInput" min="0" max="100" value="30"></label>
+            <button class="xp-btn" id="calcXpBtn"><i class="fas fa-calculator"></i> Рассчитать опыт</button>
+        </div>
+        <div class="xp-result" id="xpResult">
+            требуется 1395 опыта
+        </div>
+        <p style="margin-top:20px"><i class="fas fa-info-circle"></i> Формула: для уровней >16 используется другой расчёт (как в игре)</p>
+    </div>
+
+    <!-- СИМУЛЯТОР ЗАЧАРОВАНИЯ -->
+    <div class="enchant-sim">
+        <div class="enchant-table">
+            <i class="fas fa-book" style="font-size: 6rem; color: #ac8e5f;"></i>
+            <h2 style="font-family: 'Minecraft';">Стол зачарований</h2>
+            <p>Положи предмет и получи случайное зачарование</p>
+        </div>
+        <div class="enchant-items">
+            <div class="slot-row">
+                <div class="slot"><i class="fas fa-shield-alt"></i></div>
+                <div class="slot"><i class="fas fa-fist-raised"></i></div>
+                <div class="slot"><i class="fas fa-gem"></i></div>
+                <button class="enchant-btn" id="enchantBtn">Зачаровать!</button>
+            </div>
+            <div id="enchantResult">❓ Нажми на кнопку</div>
+        </div>
+    </div>
+
+    <!-- ГАЙДЫ АККОРДЕОН -->
+    <div class="guides">
+        <h2 class="minecraft-font" style="font-size: 3rem; margin-bottom: 30px;"><i class="fas fa-scroll"></i> Гайды от профи</h2>
+        <div class="guide-item">
+            <div class="guide-question">🪓 Как сделать идеальную ферму незерита? <i class="fas fa-chevron-down"></i></div>
+            <div class="guide-answer">Используй постепенное копание на высоте Y=15 в Nether, бери с собой TNT и удачу III. Но ещё эффективнее — постерировать бомбами и обсидиановой броней. Также можно торговать с пиглинами!</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-question">🧪 Механика зельеварения: зелья с двумя эффектами <i class="fas fa-chevron-down"></i></div>
+            <div class="guide-answer">Добавь светопыль (редстоун) для длительности, а светокамень (глоустон) для усиления. Чтобы смешать эффекты, нужен ферментированный паучий глаз. Вари в котле с помощью ведер!</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-question">⛓️ Редстоун-часы и летающие машины <i class="fas fa-chevron-down"></i></div>
+            <div class="guide-answer">Редстоун-факел и повторители создают цикл. Для летающей машины используй поршни и слизь/мед. Главное — правильная последовательность и липкие поршни.</div>
+        </div>
+    </div>
+
+    <!-- ДИНАМИЧЕСКАЯ ДОСКА ДОСТИЖЕНИЙ -->
+    <div class="advancements" id="advBoard">
+        <!-- будут добавляться достижения через js -->
+    </div>
+
+    <!-- секция случайной механики дня -->
+    <div style="background: #252e3b; border-radius: 60px; padding: 40px; text-align: center; margin: 40px 0; border: 6px solid #c29a5a;">
+        <h2 class="minecraft-font" style="font-size: 2.5rem;"><i class="fas fa-dice"></i> Механика дня</h2>
+        <div id="dailyMechanic" style="font-size: 2rem; background: #10161e; padding: 30px; border-radius: 70px; margin-top: 20px; border: 4px solid #e5bf70;">
+            ⚡ Торговля с бродячими торговцами: ловите лам!
+        </div>
+        <button id="refreshMechanic" class="xp-btn" style="margin-top: 30px;">🔁 Новая механика</button>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <i class="fas fa-cubes"></i> Minecraft Universe 2025 | Все права переданы Криперу <i class="fas fa-skull"></i><br>
+        <span style="opacity: 0.7;">Неофициальный фанатский сайт. Работает на редстоуне и креативе.</span>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        // массив с механиками для карточек и "механики дня"
+        const mechanics = [
+            { name: "Порталы в Край", desc: "Постройка портала, глаза края, крепости. 12 рамок — гарантия активации.", icon: "fa-portal", emoji: "🌀", tag: "измерения" },
+            { name: "Элитры + фейерверки", desc: "Полёты как в креативе! Используй фейерверки с любым цветом для ускорения.", icon: "fa-feather", emoji: "🦅", tag: "транспорт" },
+            { name: "Генерация слёз гаста", desc: "Ферма гастов: собери порох и слёзы с помощью воронок и платформ.", icon: "fa-ghost", emoji: "👻", tag: "фермы" },
+            { name: "Незерит: древний мусор", desc: "Копай на высоте Y=15 в Nether, переплавляй в слитки и комбинируй с алмазкой.", icon: "fa-gem", emoji: "💎", tag: "ресурсы" },
+            { name: "Пчелы и опыление", desc: "Разводи цветы, ставь ульи. Пчелы опыляют и ускоряют рост культур!", icon: "fa-bug", emoji: "🐝", tag: "агро" },
+            { name: "Торговля с жителями", desc: "Зомби-лечение даёт скидки. Обменивай бумагу на изумруды.", icon: "fa-handshake", emoji: "🤝", tag: "экономика" }
+        ];
+
+        // 1. Заполняем сетку карточек
+        const grid = document.getElementById('mechanicsGrid');
+        if (grid) {
+            mechanics.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('onclick', 'alert("👾 Секрет: ' + m.desc + ' (это настоящая механика!)")');
+                card.innerHTML = `
+                    <div class="card-icon"><i class="fas ${m.icon || 'fa-cube'}" style="font-size:2.5rem;"></i>${m.emoji}</div>
+                    <h3>${m.name}</h3>
+                    <p>${m.desc}</p>
+                    <span class="mechanic-tag">#${m.tag}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 2. Калькулятор опыта
+        const levelInput = document.getElementById('levelInput');
+        const calcBtn = document.getElementById('calcXpBtn');
+        const xpResult = document.getElementById('xpResult');
+
+        function calculateXp(level) {
+            if (level <= 16) return level*level + 6*level;
+            else if (level <= 31) return 2.5*level*level - 40.5*level + 360;
+            else return 4.5*level*level - 162.5*level + 2220;
+        }
+
+        calcBtn.addEventListener('click', () => {
+            let lvl = parseInt(levelInput.value) || 0;
+            if (lvl < 0) lvl = 0;
+            if (lvl > 100) lvl = 100;
+            const xp = Math.round(calculateXp(lvl));
+            xpResult.innerHTML = `🔮 нужно ${xp} очков опыта (уровень ${lvl})`;
+        });
+
+        // вызовем для начального 30
+        (function initXp() {
+            let lvl = 30;
+            const xp = Math.round(calculateXp(lvl));
+            xpResult.innerHTML = `🔮 нужно ${xp} очков опыта (уровень ${lvl})`;
+        })();
+
+        // 3. Симулятор зачарования
+        const enchantBtn = document.getElementById('enchantBtn');
+        const enchantResult = document.getElementById('enchantResult');
+        const enchantments = ["Острота V", "Эффективность IV", "Защита IV", "Подводник", "Небесная кара V", "Шёлковое касание", "Удача III", "Прочность III", "Починка", "Скорость души II"];
+        enchantBtn.addEventListener('click', () => {
+            const random = enchantments[Math.floor(Math.random() * enchantments.length)];
+            const extra = Math.random() > 0.7 ? " + 🔮 проклятье прилипания" : "";
+            enchantResult.innerHTML = `✨ Вы получили: <strong>${random}${extra}</strong>`;
+        });
+
+        // 4. Аккордеон гайдов
+        const guideItems = document.querySelectorAll('.guide-item');
+        guideItems.forEach(item => {
+            const question = item.querySelector('.guide-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // 5. Доска достижений (динамически обновляем)
+        const advBoard = document.getElementById('advBoard');
+        const achievements = [
+            { name: "Открыватель порталов", emoji: "🌀", done: true },
+            { name: "Повелитель криперов", emoji: "💣", done: false },
+            { name: "Незерит-барон", emoji: "⚙️", done: true },
+            { name: "Маг зельеварения", emoji: "🧪", done: true },
+            { name: "Редстоун-инженер", emoji: "🔌", done: false }
+        ];
+        function renderAdvancements() {
+            advBoard.innerHTML = '';
+            achievements.forEach(ach => {
+                const badge = document.createElement('div');
+                badge.className = 'adv-badge';
+                badge.innerHTML = `<i class="fas ${ach.done ? 'fa-check-circle' : 'fa-hourglass-half'}"></i> ${ach.emoji} ${ach.name}`;
+                if (!ach.done) {
+                    badge.style.opacity = '0.6';
+                    badge.style.filter = 'grayscale(0.6)';
+                }
+                badge.addEventListener('click', () => {
+                    ach.done = !ach.done;
+                    renderAdvancements();
+                });
+                advBoard.appendChild(badge);
+            });
+        }
+        renderAdvancements();
+
+        // 6. Механика дня + кнопка обновления
+        const dailySpan = document.getElementById('dailyMechanic');
+        const refreshBtn = document.getElementById('refreshMechanic');
+        function setRandomMechanic() {
+            const randomMech = mechanics[Math.floor(Math.random() * mechanics.length)];
+            dailySpan.innerHTML = `⚡ ${randomMech.name}: ${randomMech.desc}`;
+        }
+        setRandomMechanic();
+        refreshBtn.addEventListener('click', setRandomMechanic);
+
+        // 7. Ещё одна фишка — при клике на любую карточку выше механики дня мы уже сделали alert. Можно добавить эффект нажатия.
+        // дополнительные плюшки: всплывающие подсказки на карточки через title
+        document.querySelectorAll('.card').forEach(c => {
+            c.setAttribute('title', 'Кликни для подсказки!');
+        });
+
+        // добавим ещё "летающие" эффекты при загрузке
+        console.log("Сайт полностью загружен, все механики активны!");
+    })();
+</script>
+
+<!-- кнопка вверх и звук? просто украшение -->
+<div style="position: fixed; bottom: 30px; right: 30px;">
+    <a href="#" style="background: #4f764f; color:white; padding: 20px 25px; border-radius: 50%; font-size: 2rem; box-shadow: 0 10px 0 #274227; display: block;"><i class="fas fa-arrow-up"></i></a>
+</div>
+
+</body>
+</html>
